@@ -1,0 +1,5 @@
+# Everyone, including search engines and AI assistants, may read this site.
+User-agent: *
+Allow: /
+
+Sitemap: https://zoealaine.com/sitemap.xml
