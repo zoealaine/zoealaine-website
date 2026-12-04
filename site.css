@@ -935,3 +935,11 @@ html[data-pal="slate"]{--wine:#3e5f78;--wine2:#4a6e89;--lime:#a9c1d3;--acc:#7f9c
 .venn .v3{stroke:var(--ink);fill:color-mix(in srgb,var(--ink) 6%,transparent)}
 .venn text{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;fill:var(--ink);text-anchor:middle}
 @media (max-width:900px){.venn{width:130px}}
+/* venn opposite the intro (overrides) */
+.eco .intro2{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.eco .intro2>.eyebrow,.eco .intro2>h2,.eco .intro2>p{grid-column:1}
+.eco .intro2>.venn{grid-column:2;grid-row:1/span 3;width:clamp(220px,24vw,340px);align-self:center}
+@media (max-width:900px){.eco .intro2{grid-template-columns:1fr}.eco .intro2>.venn{grid-column:1;grid-row:auto;width:220px;justify-self:center}}
+.eco .intro2>.venn text{font-size:8px;letter-spacing:.1em}
+.eco .intro2>.venn circle{stroke-width:1}
+.eco .intro2>p{max-width:30em}
