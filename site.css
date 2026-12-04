@@ -943,3 +943,12 @@ html[data-pal="slate"]{--wine:#3e5f78;--wine2:#4a6e89;--lime:#a9c1d3;--acc:#7f9c
 .eco .intro2>.venn text{font-size:8px;letter-spacing:.1em}
 .eco .intro2>.venn circle{stroke-width:1}
 .eco .intro2>p{max-width:30em}
+.eco .intro2>.punch{grid-column:1;margin-top:-20px;padding-top:0;border-top:0;max-width:30em;font-size:clamp(22px,2.2vw,30px);line-height:1.2;color:var(--ink)}
+@media (min-width:901px){.eco .intro2>.venn{grid-row:1/span 4}}
+.eco .intro2>.ecotext{grid-column:1;display:flex;flex-direction:column;gap:18px}
+.eco .ecotext>.eyebrow{margin-bottom:-8px}
+.eco .ecotext>p{font-family:var(--serif);font-size:clamp(22px,2.2vw,30px);line-height:1.2;color:var(--soft);max-width:30em}
+.eco .ecotext>.punch{margin:-14px 0 0;padding:0;border:0;color:var(--ink)}
+@media (min-width:901px){.eco .intro2>.venn{grid-row:1}}
+@media (max-width:900px){.eco .intro2>.venn{grid-row:2}}
+@media (min-width:901px){.eco .ecotext>h2{white-space:nowrap}}
