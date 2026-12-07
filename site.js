@@ -101,3 +101,21 @@ document.querySelectorAll("[data-qstack]").forEach(sec=>{
   const q=()=>{if(!raf)raf=requestAnimationFrame(draw)};
   addEventListener("scroll",q,{passive:true});addEventListener("resize",q);draw();
 });
+
+/* home ecosystem worlds (from lab V1) */
+(()=>{const S=document.querySelectorAll("[data-w1]");if(!S.length)return;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const prog=s=>{const r=s.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))};
+const fns=[];
+/* V1 */
+S.forEach(sec=>{
+  const L=[...sec.querySelectorAll(".w1layer")],B=[...sec.querySelectorAll(".w1rail button")],N=L.length;
+  B.forEach((b,i)=>b.addEventListener("click",()=>{const r=sec.getBoundingClientRect();scrollTo({top:scrollY+r.top+(i+.02)/N*(r.height-innerHeight),behavior:"smooth"})}));
+  fns.push(()=>{const p=prog(sec),seg=Math.min(N-.0001,p*N),i=Math.floor(seg),t=seg-i;
+    L.forEach((l,j)=>{l.classList.toggle("on",j===i);
+      if(j===i){l.style.setProperty("--z",(1.12-.12*t).toFixed(4));l.classList.toggle("s1",t>.02);l.classList.toggle("s2",t>.14);
+        l.querySelectorAll(".w1list li").forEach((li,k)=>li.classList.toggle("in",t>.26+k*.09))}});
+    B.forEach((b,j)=>b.classList.toggle("on",j===i))});
+});
+let raf=0;const run=()=>{raf=0;fns.forEach(f=>f())};const q=()=>{if(!raf)raf=requestAnimationFrame(run)};
+addEventListener("scroll",q,{passive:true});addEventListener("resize",q);run();})();
