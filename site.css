@@ -997,3 +997,6 @@ html[data-pal="slate"]{--wine:#3e5f78;--wine2:#4a6e89;--lime:#a9c1d3;--acc:#7f9c
   .qdeck{height:auto;display:flex;flex-direction:column;gap:18px}
   .qcard{position:relative;inset:auto;transform:none!important;opacity:1!important;filter:none!important}
 }
+.qcard{isolation:isolate;overflow:hidden}
+.qcard::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--qimg) center/cover no-repeat;opacity:.17;filter:grayscale(.2)}
+.qcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(238,235,228,.55),rgba(238,235,228,0) 70%)}
