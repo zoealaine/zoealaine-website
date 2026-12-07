@@ -76,3 +76,28 @@ document.querySelectorAll("[data-awall]").forEach(w=>{
   w.addEventListener("pointerleave",()=>{mouse=false;byScroll()});
   addEventListener("scroll",byScroll,{passive:true});addEventListener("resize",byScroll);byScroll();
 });
+
+/* quest cards: pinned deck, each card rises over the last as you scroll */
+document.querySelectorAll("[data-qstack]").forEach(sec=>{
+  const cards=[...sec.querySelectorAll(".qcard")],N=cards.length,cnt=sec.querySelector(".qcount b");
+  const mob=matchMedia("(max-width:820px)"),still=matchMedia("(prefers-reduced-motion:reduce)");
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  let raf=0;
+  function draw(){
+    raf=0;
+    if(mob.matches){cards.forEach(c=>{c.style.transform="";c.style.opacity="";c.style.zIndex=""});return}
+    const r=sec.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+    const seg=p*(N-1),i=Math.min(N-2,Math.floor(seg)),t=seg-i;
+    let f=i+(still.matches?(t>.5?1:0):ease(Math.min(1,Math.max(0,(t-.3)/.55))));
+    if(p>=1)f=N-1;
+    cards.forEach((c,j)=>{
+      const d=f-j;c.style.zIndex=j+1;
+      if(d<=-1){c.style.transform="translateY(110vh)";c.style.opacity=0}
+      else if(d<0){c.style.transform=`translateY(${(-d*72).toFixed(2)}vh) rotate(${(-d*3).toFixed(2)}deg)`;c.style.opacity=1;c.style.filter=""}
+      else{const k=Math.min(d,3);c.style.transform=`translateY(${(-k*22).toFixed(1)}px) scale(${(1-k*.05).toFixed(3)})`;c.style.opacity=d>2.2?0:1;c.style.filter=`brightness(${(1-Math.min(1,d)*.4).toFixed(3)})`}
+    });
+    if(cnt)cnt.textContent=String(Math.round(f)+1).padStart(2,"0");
+  }
+  const q=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+  addEventListener("scroll",q,{passive:true});addEventListener("resize",q);draw();
+});
