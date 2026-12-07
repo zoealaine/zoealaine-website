@@ -1074,3 +1074,8 @@ footer .fcred{margin-top:28px}footer .fcred p{font-size:10px;opacity:.55;margin:
 .eco{padding-bottom:clamp(56px,7vw,96px)}
 @media (min-width:901px){.eco .ecotext>h2,.eco .intro2>h2{white-space:normal}}
 .eco .intro2{gap:24px clamp(32px,5vw,80px)}
+footer .wrap.fcred{padding-block:0 18px;margin-top:-28px;display:block}
+.venn.life .varrow{stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.venn.life .v1{stroke:#c9a54e;fill:color-mix(in srgb,#d9b866 28%,transparent)}
+.venn.life .v2{stroke:#8fa652;fill:color-mix(in srgb,#a9bd6c 28%,transparent)}
+.venn.life .v3{stroke:#d77c84;fill:color-mix(in srgb,#e8939a 26%,transparent)}
