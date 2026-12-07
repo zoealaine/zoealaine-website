@@ -62,14 +62,17 @@ pv.addEventListener("click",()=>t.scrollBy({left:-step(),behavior:"smooth"}));nx
 t.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();});
 /* swap checkout link on the price-change date */
 document.querySelectorAll("[data-switch][data-after]").forEach(a=>{if(Date.now()>=Date.parse(a.dataset.switch))a.href=a.dataset.after});
-/* archetype wall: images pop where you point, auto-play on touch */
+/* archetype wall: one image, follows scroll; follows the mouse while you're over it */
 document.querySelectorAll("[data-awall]").forEach(w=>{
   const rows=[...w.querySelectorAll(".arow")];
   rows.forEach(r=>{const i=new Image();i.src=r.dataset.img});
-  let last=0,lx=-999,ly=-999;
-  function pop(src,x,y){const im=document.createElement("img");im.className="apop";im.src=src;im.alt="";im.style.left=x+"px";im.style.top=y+"px";im.style.setProperty("--r",(Math.random()*10-5).toFixed(1)+"deg");w.appendChild(im);requestAnimationFrame(()=>im.classList.add("in"));setTimeout(()=>{im.classList.remove("in");setTimeout(()=>im.remove(),320)},900)}
-  function rowAt(y){return rows.find(r=>{const b=r.getBoundingClientRect();return y>=b.top&&y<=b.bottom})}
-  w.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const b=w.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;const r=rowAt(e.clientY);w.classList.toggle("hov",!!r);rows.forEach(o=>o.classList.toggle("on",o===r));const now=Date.now();if(r&&(Math.hypot(x-lx,y-ly)>90||now-last>500)){pop(r.dataset.img,x,y);lx=x;ly=y;last=now}});
-  w.addEventListener("pointerleave",()=>{w.classList.remove("hov");rows.forEach(o=>o.classList.remove("on"))});
-  if(!matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){let k=0;const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&!w._t){w._t=setInterval(()=>{const r=rows[k++%rows.length],b=w.getBoundingClientRect(),rb=r.getBoundingClientRect();w.classList.add("hov");rows.forEach(o=>o.classList.toggle("on",o===r));pop(r.dataset.img,b.width*(.25+Math.random()*.5),rb.top-b.top+rb.height/2)},1100)}else if(!en.isIntersecting&&w._t){clearInterval(w._t);w._t=null}})},{threshold:.4});io.observe(w)}
+  const im=document.createElement("img");im.className="afollow";im.alt="";w.appendChild(im);
+  let cur=null,mouse=false,tx=0,ty=0,x=0,y=0,raf=0;
+  const set=r=>{if(r===cur)return;cur=r;rows.forEach(o=>o.classList.toggle("on",o===r));w.classList.toggle("hov",!!r);if(r){im.src=r.dataset.img;im.classList.add("in")}else im.classList.remove("in")};
+  const loop=()=>{x+=(tx-x)*.18;y+=(ty-y)*.18;im.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`;raf=Math.abs(tx-x)+Math.abs(ty-y)>.5?requestAnimationFrame(loop):0};
+  const go=(nx,ny,snap)=>{tx=nx;ty=ny;if(snap){x=nx;y=ny}if(!raf)raf=requestAnimationFrame(loop)};
+  const byScroll=()=>{if(mouse)return;const b=w.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight){set(null);return}const mid=innerHeight*.5;let best=null,bd=1e9;rows.forEach(r=>{const c=r.getBoundingClientRect(),d=Math.abs((c.top+c.bottom)/2-mid);if(d<bd){bd=d;best=r}});if(bd>innerHeight*.35){set(null);return}set(best);const c=best.getBoundingClientRect();go(b.width*.5,c.top-b.top+c.height/2,!im.classList.contains("in"))};
+  w.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const b=w.getBoundingClientRect(),first=!mouse;mouse=true;const r=rows.find(o=>{const c=o.getBoundingClientRect();return e.clientY>=c.top&&e.clientY<=c.bottom})||cur;set(r);go(e.clientX-b.left,e.clientY-b.top,first)});
+  w.addEventListener("pointerleave",()=>{mouse=false;byScroll()});
+  addEventListener("scroll",byScroll,{passive:true});addEventListener("resize",byScroll);byScroll();
 });
