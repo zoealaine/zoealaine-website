@@ -30,8 +30,9 @@ FOOTER = """<footer>
     <nav class="mono" aria-label="Site"><a href="index.html">Home</a><a href="about.html">About</a><a href="capacity.html">Capacity</a><a href="wild-order.html">Wild Order</a><a href="consulting.html">Consulting</a><a href="contact.html">Contact &amp; booking</a></nav>
     <nav class="mono" aria-label="Elsewhere"><a href="https://www.instagram.com/zoe.alaine">Instagram</a><a href="https://zoealaine.substack.com/">Substack</a><a href="https://howhumanofyou.com">Merch</a></nav>
   </div>
+  <div class="wrap fcred"><p class="mono">Photos by Matt Stomper &amp; Kimberly Mufferi</p></div>
 </footer>
-<div class="palpick mono" aria-label="Colour options (draft only)"><span class="pl">Colours</span><button type="button" data-p="tile" title="Current green" style="--a:#b9cd7e;--b:#8a2435"></button><button type="button" data-p="brass" title="Brass" style="--a:#c9a24a;--b:#7a2a1f"></button><button type="button" data-p="rust" title="Rust" style="--a:#c8643b;--b:#e09a72"></button><span class="pn"></span></div><div class="sample"><div class="wrap">Draft rebuild for review. Checkout buttons and the contact form aren't connected yet. <a href="seo.html" style="color:inherit">Search &amp; sharing preview</a> · <a href="404.html" style="color:inherit">404 page</a> · <a href="email-signup.html" style="color:inherit">Email confirmed page</a> · <a href="wild-order-terms.html" style="color:inherit">Wild Order terms</a></div></div>"""
+<div class="palpick mono" aria-label="Colour options (draft only)"><span class="pl">Colours</span><button type="button" data-p="tile" title="Current green" style="--a:#b9cd7e;--b:#8a2435"></button><button type="button" data-p="brass" title="Brass" style="--a:#c9a24a;--b:#7a2a1f"></button><button type="button" data-p="rust" title="Rust" style="--a:#c8643b;--b:#e09a72"></button><button type="button" data-p="butter" title="Butter &amp; cocoa" style="--a:#f9fab9;--b:#3d1c0c"></button><span class="pn"></span></div><div class="sample"><div class="wrap">Draft rebuild for review. Checkout buttons and the contact form aren't connected yet. <a href="seo.html" style="color:inherit">Search &amp; sharing preview</a> · <a href="lab.html" style="color:inherit"><b>Section experiments</b></a> · <a href="404.html" style="color:inherit">404 page</a> · <a href="email-signup.html" style="color:inherit">Email confirmed page</a> · <a href="wild-order-terms.html" style="color:inherit">Wild Order terms</a></div></div>"""
 
 def boldness(primary=("capacity.html#pricing", "Join the quest"), secondary=("contact.html", "Book a free call")):
     return f"""<section class="boldness" data-parallax>
@@ -52,6 +53,7 @@ PAGESPEC = [
     ("wild-order-terms.html", "wild-order-terms.html", "Wild Order terms · Zoë Alaine", "wild-order.html"),
     ("404.html", "404.html", "Page not found · Zoë Alaine", ""),
     ("email-signup.html", "email-signup.html", "Thanks for confirming · Zoë Alaine", ""),
+    ("lab.html", "lab.html", "Section experiments · Zoë Alaine", ""),
 ]
 
 built = []
@@ -68,7 +70,7 @@ for out, frag, title, active in PAGESPEC:
 <script src="site.js"></script>"""
     if out == "index.html":
         doc = f"""<title>{title}</title>
-{seohead(out, title)}{"<meta name=\"robots\" content=\"noindex\">" if out in ("404.html","email-signup.html") else ""}
+{seohead(out, title)}{"<meta name=\"robots\" content=\"noindex\">" if out in ("404.html","email-signup.html","lab.html") else ""}
 <meta name="claude:viewport-fit-sides" content="cover">
 {FONTS}
 {inner}"""
@@ -76,7 +78,7 @@ for out, frag, title, active in PAGESPEC:
         doc = f"""<!doctype html>
 <html lang="en" data-pal="brass"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title>
-{seohead(out, title)}{"<meta name=\"robots\" content=\"noindex\">" if out in ("404.html","email-signup.html") else ""}
+{seohead(out, title)}{"<meta name=\"robots\" content=\"noindex\">" if out in ("404.html","email-signup.html","lab.html") else ""}
 {FONTS}
 </head><body>
 {inner}
