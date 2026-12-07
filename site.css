@@ -997,3 +997,9 @@ html[data-pal="slate"]{--wine:#3e5f78;--wine2:#4a6e89;--lime:#a9c1d3;--acc:#7f9c
   .qdeck{height:auto;display:flex;flex-direction:column;gap:18px}
   .qcard{position:relative;inset:auto;transform:none!important;opacity:1!important;filter:none!important}
 }
+/* home hey: photo beside the headline, copy below the headline */
+.hey .grid.hey2{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"head pic" "copy pic";gap:clamp(28px,3vw,44px) clamp(32px,6vw,96px)}
+.hey2 .hhead{grid-area:head}
+.hey2 .heypic{grid-area:pic;margin:0;max-width:none;align-self:start}
+.hey2 .copy{grid-area:copy}
+@media(max-width:820px){.hey .grid.hey2{grid-template-columns:1fr;grid-template-areas:"head" "pic" "copy"}.hey2 .heypic{max-width:420px}}
