@@ -1027,3 +1027,4 @@ html[data-pal="butter"]{--char:#3d1c0c;--char2:#29140a;--cline:#5a3420;--ldim:#b
 .clinic .hl{color:var(--hi-d)}
 footer .fcred{margin-top:28px}footer .fcred p{font-size:10px;opacity:.55;margin:0}
 .lens2 .lcols{margin-bottom:0}
+.gystmore{margin-top:14px}.gystmore a{color:inherit;text-decoration:underline;text-underline-offset:4px;font-size:13px}
