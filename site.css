@@ -1080,3 +1080,4 @@ footer .wrap.fcred{padding-block:0 18px;margin-top:-28px;display:block}
 .venn.life .v2{stroke:#8fa652;fill:color-mix(in srgb,#a9bd6c 28%,transparent)}
 .venn.life .v3{stroke:#d77c84;fill:color-mix(in srgb,#e8939a 26%,transparent)}
 .intro h2 strong.nl,h2 strong.nl{display:block;margin-top:.55em}
+.bar .cta .mobjoin{display:none}@media(max-width:1020px){.bar .cta .mobjoin{display:inline-flex}}

@@ -19,7 +19,7 @@ def header(active):
   <div class="wrap">
     <a class="brand" href="index.html">zoë alaine</a>
     <nav class="links mono" aria-label="Main">{links}</nav>
-    <div class="cta">{'' if active == "capacity.html" else '<span class="note mono">Capacity starts Jan 10</span><a class="btn mono" href="capacity.html#pricing">Join Capacity ↗</a>'}<button class="menu-t" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span></button></div>
+    <div class="cta">{'' if active == "capacity.html" else '<a class="btn mono mobjoin" href="capacity.html">Join Capacity ↗</a>'}<button class="menu-t" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span></button></div>
   </div>
   <nav class="mnav mono" id="mnav" aria-label="Mobile">{'<a href="index.html"' + (' aria-current="page"' if active == "" else '') + '>Home</a>'}{links}</nav>
 </header>"""
