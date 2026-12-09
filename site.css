@@ -1081,3 +1081,16 @@ footer .wrap.fcred{padding-block:0 18px;margin-top:-28px;display:block}
 .venn.life .v3{stroke:#d77c84;fill:color-mix(in srgb,#e8939a 26%,transparent)}
 .intro h2 strong.nl,h2 strong.nl{display:block;margin-top:.55em}
 .bar .cta .mobjoin{display:none}@media(max-width:1020px){.bar .cta .mobjoin{display:inline-flex}}
+/* mobile fixes 2026-12-08: quest cards stack; archetype wall gets its own photo column */
+@media(max-width:820px){.qdeck{height:auto}}
+.awall .athumb{display:none}
+@media (max-width:700px){
+  .awall{cursor:default;font-size:10vw;gap:14px}
+  .awall .afollow{display:none!important}
+  .awall .arow{display:grid;grid-template-columns:minmax(0,1fr) 26vw;grid-template-rows:auto auto;column-gap:14px;align-items:end}
+  .awall .arow>span:not(.athumb){grid-column:1}
+  .awall .athumb{display:block;grid-column:2;grid-row:1/span 2;width:26vw;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1);opacity:.35;transform:scale(.92);transition:filter .4s,opacity .4s,transform .4s;align-self:center}
+  .awall .arow.on .athumb{filter:none;opacity:1;transform:none}
+  .awall.hov .arow{color:color-mix(in srgb,var(--ink) 28%,transparent)}
+}
+@media (max-width:700px){.awall .arow{grid-template-rows:1fr auto;align-items:stretch}.awall .arow>span:first-child{align-self:end;line-height:1.1}.awall .arow>span:nth-child(2){align-self:start;line-height:.9}}

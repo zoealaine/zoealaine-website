@@ -65,7 +65,7 @@ document.querySelectorAll("[data-switch][data-after]").forEach(a=>{if(Date.now()
 /* archetype wall: one image, follows scroll; follows the mouse while you're over it */
 document.querySelectorAll("[data-awall]").forEach(w=>{
   const rows=[...w.querySelectorAll(".arow")];
-  rows.forEach(r=>{const i=new Image();i.src=r.dataset.img});
+  rows.forEach(r=>{const i=new Image();i.src=r.dataset.img;const t=document.createElement("img");t.className="athumb";t.alt="";t.loading="lazy";t.src=r.dataset.img;r.appendChild(t)});
   const im=document.createElement("img");im.className="afollow";im.alt="";w.appendChild(im);
   let cur=null,mouse=false,tx=0,ty=0,x=0,y=0,raf=0;
   const set=r=>{if(r===cur)return;cur=r;rows.forEach(o=>o.classList.toggle("on",o===r));w.classList.toggle("hov",!!r);if(r){im.src=r.dataset.img;im.classList.add("in")}else im.classList.remove("in")};
