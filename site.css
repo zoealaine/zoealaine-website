@@ -1108,3 +1108,5 @@ footer .wrap.fcred{padding-block:0 18px;margin-top:-28px;display:block}
 @media(max-width:760px){.hhero{align-items:flex-end}.hhero .bg{object-position:28% 40%}.hhero::after{background:linear-gradient(0deg,rgba(20,14,6,.85) 8%,rgba(20,14,6,.35) 50%,rgba(0,0,0,0) 70%)}.hhero .inner{align-items:flex-start;text-align:left;padding-bottom:48px}.hhero h1{font-size:48px}.hhero p{margin-top:18px}.hhero .hbtn{margin-top:22px}}
 @media(max-width:760px){.hhero{min-height:calc(100svh - 20px)}.hhero .bg{object-position:30% 18%}.hhero h1{font-size:44px}}
 @media(min-width:761px){.hhero .bg{object-position:0% 30%}}
+@media(min-width:761px){.hhero{min-height:0;aspect-ratio:3/2;max-height:none}.hhero .bg{object-position:50% 50%}.hhero h1{max-width:none;white-space:nowrap;font-size:clamp(44px,4.6vw,76px)}}
+@media(min-width:761px){.hhero h1{font-size:clamp(38px,3.9vw,64px)}.hhero{align-items:flex-start}.hhero .inner{padding-top:clamp(120px,14vw,220px)}}
