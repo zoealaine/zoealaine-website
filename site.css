@@ -1094,3 +1094,8 @@ footer .wrap.fcred{padding-block:0 18px;margin-top:-28px;display:block}
   .awall.hov .arow{color:color-mix(in srgb,var(--ink) 28%,transparent)}
 }
 @media (max-width:700px){.awall .arow{grid-template-rows:1fr auto;align-items:stretch}.awall .arow>span:first-child{align-self:end;line-height:1.1}.awall .arow>span:nth-child(2){align-self:start;line-height:.9}}
+.cohero .hquote{margin:28px auto 0;max-width:30ch;font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.2vw,30px);line-height:1.15;color:#fff}
+.cohero .hquote span{display:block;font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-top:10px}
+.awall .arow:nth-of-type(4)>span:nth-child(2){white-space:nowrap}
+@media (max-width:700px){.awall .arow:nth-of-type(4)>span:nth-child(2){font-size:.86em}}
+.tfeat.two{align-items:stretch}.tfeat.two .tbig{justify-content:flex-start}.tfeat.two .tbig cite{margin-top:auto}
