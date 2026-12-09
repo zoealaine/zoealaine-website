@@ -2,7 +2,7 @@
 import os, re, shutil, json
 R=os.path.dirname(os.path.abspath(__file__)); S=os.path.join(R,'site'); D=os.path.join(R,'dist')
 shutil.rmtree(D,ignore_errors=True); os.makedirs(D)
-PAGES=['index.html','capacity.html','consulting.html','wild-order.html','about.html','contact.html','wild-order-terms.html','capacity-terms.html','404.html','email-signup.html','gyst-day.html']
+PAGES=['index.html','capacity.html','consulting.html','about.html','contact.html','wild-order-terms.html','capacity-terms.html','404.html','email-signup.html','gyst-day.html']
 for d in ['img','og']: shutil.copytree(os.path.join(S,d),os.path.join(D,d))
 for f in ['site.css','favicon.ico','favicon-32.png','apple-touch-icon.png','icon-192.png','robots.txt','sitemap.xml','llms.txt']:
     shutil.copy(os.path.join(S,f),D)

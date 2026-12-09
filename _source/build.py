@@ -4,7 +4,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ROOT, "site")
 PAGES = os.path.join(ROOT, "pages")
 
-NAV = [("about.html", "About"), ("capacity.html", "Capacity"), ("wild-order.html", "Wild Order"), ("consulting.html", "Consulting"), ("contact.html", "Contact")]
+NAV = [("about.html", "About"), ("capacity.html", "Capacity"), ("consulting.html", "Consulting"), ("contact.html", "Contact")]
 
 FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +27,7 @@ def header(active):
 FOOTER = """<footer>
   <div class="wrap">
     <div><a class="brand" href="index.html">zoë alaine</a><span class="mail">hello@zoealaine.com</span></div>
-    <nav class="mono" aria-label="Site"><a href="index.html">Home</a><a href="about.html">About</a><a href="capacity.html">Capacity</a><a href="wild-order.html">Wild Order</a><a href="consulting.html">Consulting</a><a href="contact.html">Contact &amp; booking</a></nav>
+    <nav class="mono" aria-label="Site"><a href="index.html">Home</a><a href="about.html">About</a><a href="capacity.html">Capacity</a><a href="consulting.html">Consulting</a><a href="contact.html">Contact &amp; booking</a></nav>
     <nav class="mono" aria-label="Elsewhere"><a href="https://www.instagram.com/zoe.alaine">Instagram</a><a href="https://zoealaine.substack.com/">Substack</a><a href="https://howhumanofyou.com">Merch</a></nav>
   </div>
   <div class="wrap fcred"><p class="mono">Photos by Matt Stomper &amp; Kimberly Mufferi</p></div>
