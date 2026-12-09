@@ -32,7 +32,7 @@ FOOTER = """<footer>
   </div>
   <div class="wrap fcred"><p class="mono">Photos by Matt Stomper &amp; Kimberly Mufferi</p></div>
 </footer>
-<div class="palpick mono" aria-label="Colour options (draft only)"><span class="pl">Colours</span><button type="button" data-p="tile" title="Current green" style="--a:#b9cd7e;--b:#8a2435"></button><button type="button" data-p="brass" title="Brass" style="--a:#c9a24a;--b:#7a2a1f"></button><button type="button" data-p="rust" title="Rust" style="--a:#c8643b;--b:#e09a72"></button><button type="button" data-p="butter" title="Butter &amp; cocoa" style="--a:#f9fab9;--b:#3d1c0c"></button><span class="pn"></span></div><div class="sample"><div class="wrap">Draft rebuild for review. Checkout buttons and the contact form aren't connected yet. <a href="seo.html" style="color:inherit">Search &amp; sharing preview</a> · <a href="lab.html" style="color:inherit"><b>Section experiments</b></a> · <a href="404.html" style="color:inherit">404 page</a> · <a href="email-signup.html" style="color:inherit">Email confirmed page</a> · <a href="wild-order-terms.html" style="color:inherit">Wild Order terms</a></div></div>"""
+<div class="palpick mono" aria-label="Colour options (draft only)"><span class="pl">Colours</span><button type="button" data-p="tile" title="Current green" style="--a:#b9cd7e;--b:#8a2435"></button><button type="button" data-p="brass" title="Brass" style="--a:#c9a24a;--b:#7a2a1f"></button><button type="button" data-p="rust" title="Rust" style="--a:#c8643b;--b:#e09a72"></button><button type="button" data-p="butter" title="Butter &amp; cocoa" style="--a:#f9fab9;--b:#3d1c0c"></button><span class="pn"></span></div><div class="sample"><div class="wrap">Draft rebuild for review. Checkout buttons and the contact form aren't connected yet. <a href="seo.html" style="color:inherit">Search &amp; sharing preview</a> · <a href="lab.html" style="color:inherit"><b>Section experiments</b></a> · <a href="404.html" style="color:inherit">404 page</a> · <a href="email-signup.html" style="color:inherit">Email confirmed page</a> · <a href="wild-order-terms.html" style="color:inherit">Wild Order terms</a> · <a href="capacity-terms.html" style="color:inherit">Capacity terms</a></div></div>"""
 
 def boldness(primary=("capacity.html#pricing", "Join the quest"), secondary=("contact.html", "Book a free call")):
     return f"""<section class="boldness" data-parallax>
@@ -51,6 +51,7 @@ PAGESPEC = [
     ("about.html", "about.html", "About · Zoë Alaine", "about.html"),
     ("contact.html", "contact.html", "Contact & booking · Zoë Alaine", "contact.html"),
     ("wild-order-terms.html", "wild-order-terms.html", "Wild Order terms · Zoë Alaine", "wild-order.html"),
+    ("capacity-terms.html", "capacity-terms.html", "Capacity terms · Zoë Alaine", "capacity.html"),
     ("404.html", "404.html", "Page not found · Zoë Alaine", ""),
     ("email-signup.html", "email-signup.html", "Thanks for confirming · Zoë Alaine", ""),
     ("lab.html", "lab.html", "Section experiments · Zoë Alaine", ""),
