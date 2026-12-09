@@ -70,7 +70,7 @@ document.querySelectorAll("[data-awall]").forEach(w=>{
   let cur=null,mouse=false,tx=0,ty=0,x=0,y=0,raf=0;
   const set=r=>{if(r===cur)return;cur=r;rows.forEach(o=>o.classList.toggle("on",o===r));w.classList.toggle("hov",!!r);if(r){im.src=r.dataset.img;im.classList.add("in")}else im.classList.remove("in")};
   const loop=()=>{x+=(tx-x)*.18;y+=(ty-y)*.18;im.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`;raf=Math.abs(tx-x)+Math.abs(ty-y)>.5?requestAnimationFrame(loop):0};
-  const go=(nx,ny,snap)=>{tx=nx;ty=ny;if(snap){x=nx;y=ny}if(!raf)raf=requestAnimationFrame(loop)};
+  const go=(nx,ny,snap)=>{const hh=(im.offsetHeight||0)/2;if(hh)ny=Math.min(Math.max(ny,hh),w.clientHeight-hh);tx=nx;ty=ny;if(snap){x=nx;y=ny}if(!raf)raf=requestAnimationFrame(loop)};
   const byScroll=()=>{if(mouse)return;const b=w.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight){set(null);return}const mid=innerHeight*.5;let best=null,bd=1e9;rows.forEach(r=>{const c=r.getBoundingClientRect(),d=Math.abs((c.top+c.bottom)/2-mid);if(d<bd){bd=d;best=r}});if(bd>innerHeight*.35){set(null);return}set(best);const c=best.getBoundingClientRect();go(b.width*.5,c.top-b.top+c.height/2,!im.classList.contains("in"))};
   w.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const b=w.getBoundingClientRect(),first=!mouse;mouse=true;const r=rows.find(o=>{const c=o.getBoundingClientRect();return e.clientY>=c.top&&e.clientY<=c.bottom})||cur;set(r);go(e.clientX-b.left,e.clientY-b.top,first)});
   w.addEventListener("pointerleave",()=>{mouse=false;byScroll()});
