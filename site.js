@@ -62,6 +62,7 @@ pv.addEventListener("click",()=>t.scrollBy({left:-step(),behavior:"smooth"}));nx
 t.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();});
 /* swap checkout link on the price-change date */
 document.querySelectorAll("[data-switch][data-after]").forEach(a=>{if(Date.now()>=Date.parse(a.dataset.switch))a.href=a.dataset.after});
+document.querySelectorAll("[data-switch][data-text-after]").forEach(e=>{if(Date.now()>=Date.parse(e.dataset.switch))e.textContent=e.dataset.textAfter});
 /* archetype wall: one image, follows scroll; follows the mouse while you're over it */
 document.querySelectorAll("[data-awall]").forEach(w=>{
   const rows=[...w.querySelectorAll(".arow")];
