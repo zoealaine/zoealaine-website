@@ -1196,3 +1196,22 @@ html{scroll-behavior:smooth}#ways,#methodology{scroll-margin-top:110px}
 .wcard .back .hnote .hheart{width:1.2em;transform:rotate(-8deg)}
 /* home hero: scale text with the photo so it never covers the face (desktop/tablet) */
 @media(min-width:761px){.hhero .inner{max-width:none;margin:0;padding:15.5vw 8vw 0 0}.hhero h1{font-size:4.2vw;max-width:none;white-space:nowrap}}
+@media(min-width:761px){.phero.photo.kick .wrap{text-align:right}.phero.photo.kick h1,.phero.photo.kick .lede{margin-left:auto}.phero.photo.kick::before{background:linear-gradient(0deg,rgba(20,16,12,.7) 0%,rgba(20,16,12,.2) 45%,rgba(20,16,12,0) 70%),linear-gradient(270deg,rgba(20,16,12,.55) 0%,rgba(20,16,12,0) 55%)}}
+/* About: full-bleed pond photo band after the clinic section */
+.pondband{position:relative;overflow:hidden;height:clamp(520px,82vh,820px);background:#1d2a14}
+.pondband .pbg{position:absolute;left:0;right:0;top:-12%;height:124%;will-change:transform}
+.pondband .pbg img{width:100%;height:100%;object-fit:cover;object-position:37% 80%;display:block}
+@media(max-width:760px){.pondband{height:min(78vh,640px)}.pondband .pbg img{object-position:36% 58%}}
+/* About: pond + laptop pair (range) */
+.pondpair{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#1d1a15}
+.pondpair{height:clamp(520px,88vh,880px)}.pondpair figure{margin:0;height:100%;overflow:hidden}
+@media(max-width:760px){.pondpair{height:auto}.pondpair figure{height:auto;aspect-ratio:2/3}}
+.pondpair img{width:100%;height:100%;object-fit:cover;display:block}
+.pondpair figure:first-child img{object-position:37% 70%}
+.pondpair figure:last-child img{object-position:60% 75%}
+/* consulting hero: the three methods along the bottom */
+.kbhero .kmethods{position:absolute;z-index:2;left:0;right:0;bottom:0;margin:0;padding:18px clamp(16px,6vw,96px) 26px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--hi-d);text-align:left}
+.kbhero .kmethods i{font-style:normal;color:rgba(255,255,255,.5)}
+@media(max-width:760px){.kbhero.zl .inner{padding-bottom:120px}.kbhero .kmethods{flex-direction:column;align-items:flex-start;gap:6px;padding-bottom:28px;font-size:12px}.kbhero .kmethods i{display:none}}
+.kbhero .kmethods{justify-content:center;text-align:center}
+@media(max-width:760px){.kbhero .kmethods{align-items:center}}
