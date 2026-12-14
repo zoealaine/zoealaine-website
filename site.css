@@ -1215,3 +1215,11 @@ html{scroll-behavior:smooth}#ways,#methodology{scroll-margin-top:110px}
 @media(max-width:760px){.kbhero.zl .inner{padding-bottom:120px}.kbhero .kmethods{flex-direction:column;align-items:flex-start;gap:6px;padding-bottom:28px;font-size:12px}.kbhero .kmethods i{display:none}}
 .kbhero .kmethods{justify-content:center;text-align:center}
 @media(max-width:760px){.kbhero .kmethods{align-items:center}}
+/* consulting: the three tools, explained */
+.tools3{padding-top:0}
+.tools3 .t3grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(29,29,28,.22);border-bottom:1px solid rgba(29,29,28,.22)}
+.tools3 .t3grid>div{padding:clamp(22px,3vw,40px) clamp(16px,2.4vw,36px)}
+.tools3 .t3grid>div+div{border-left:1px solid rgba(29,29,28,.22)}
+.tools3 .tname{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--hi);margin-bottom:12px}
+.tools3 p{font-family:var(--serif);font-size:clamp(22px,1.9vw,28px);line-height:1.15;color:var(--ink);margin:0}
+@media(max-width:760px){.tools3 .t3grid{grid-template-columns:1fr}.tools3 .t3grid>div+div{border-left:0;border-top:1px solid rgba(29,29,28,.22)}.tools3 .t3grid>div{padding-inline:0}}
