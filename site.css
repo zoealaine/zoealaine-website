@@ -1230,3 +1230,5 @@ html{scroll-behavior:smooth}#ways,#methodology{scroll-margin-top:110px}
 @media (max-width:700px){.awall .arow{display:flex;flex-direction:column;gap:0}.awall .arow>span:first-child{align-self:auto}.awall .arow>span:nth-child(2){align-self:auto}}
 /* ticker separators: small red x (Zoë 2026-12-15) */
 .otset span::after{content:"\00d7";right:-4px;top:50%;transform:translateY(-52%);font-size:13px;line-height:1;letter-spacing:0;color:#e0452f}
+/* quest cards hug their text on desktop (Zoë 2026-12-16): all cards as tall as the longest card, no fixed viewport height */
+@media(min-width:821px){.qdeck{display:grid;height:auto!important}.qdeck .qcard{position:relative;inset:auto;grid-area:1/1;align-self:start}}

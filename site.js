@@ -86,16 +86,17 @@ document.querySelectorAll("[data-qstack]").forEach(sec=>{
   let raf=0;
   function draw(){
     raf=0;
-    if(mob.matches){cards.forEach(c=>{c.style.transform="";c.style.opacity="";c.style.zIndex=""});return}
+    if(mob.matches){cards.forEach(c=>{c.style.transform="";c.style.opacity="";c.style.zIndex="";c.style.clipPath=""});return}
     const r=sec.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
     const seg=p*(N-1),i=Math.min(N-2,Math.floor(seg)),t=seg-i;
     let f=i+(still.matches?(t>.5?1:0):ease(Math.min(1,Math.max(0,(t-.3)/.55))));
     if(p>=1)f=N-1;
+    const Hf=cards[Math.min(N-1,Math.floor(f))].offsetHeight;
     cards.forEach((c,j)=>{
-      const d=f-j;c.style.zIndex=j+1;
+      const d=f-j;c.style.zIndex=j+1;c.style.clipPath="";
       if(d<=-1){c.style.transform="translateY(110vh)";c.style.opacity=0}
       else if(d<0){c.style.transform=`translateY(${(-d*72).toFixed(2)}vh) rotate(${(-d*3).toFixed(2)}deg)`;c.style.opacity=1;c.style.filter=""}
-      else{const k=Math.min(d,3);c.style.transform=`translateY(${(-k*22).toFixed(1)}px) scale(${(1-k*.05).toFixed(3)})`;c.style.opacity=d>2.2?0:1;c.style.filter=`brightness(${(1-Math.min(1,d)*.4).toFixed(3)})`}
+      else{const k=Math.min(d,3);c.style.transform=`translateY(${(-k*22).toFixed(1)}px) scale(${(1-k*.05).toFixed(3)})`;c.style.opacity=d>2.2?0:1;c.style.filter=`brightness(${(1-Math.min(1,d)*.4).toFixed(3)})`;const cut=c.offsetHeight-(Hf+k*22)/(1-k*.05);if(cut>0)c.style.clipPath=`inset(0 0 ${cut.toFixed(1)}px 0)`}
     });
     if(cnt)cnt.textContent=String(Math.round(f)+1).padStart(2,"0");
   }
