@@ -16,13 +16,13 @@ def clean(h):
     h=re.sub(r'href="('+'|'.join(map(re.escape,names))+r')\.html(#[^"]*)?"',link,h)
     h=re.sub(r'(src|href)="(img|og)/',r'\1="/\2/',h)
     h=h.replace('href="site.css"','href="/site.css"').replace('src="site.js"','src="/site.js"')
-    h=h.replace('data-pal="tile"','data-pal="brass"')
+    h=h.replace('data-pal="tile"','data-pal="rust"')
     return h
 for p in PAGES:
     h=open(os.path.join(S,p)).read()
     if p=='index.html':
         h=h.replace('<meta name="claude:viewport-fit-sides" content="cover">\n','')
-        h='<!doctype html>\n<html lang="en" data-pal="brass"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'+h.replace('<header class="bar">','</head><body>\n<header class="bar">',1)+'\n</body></html>'
+        h='<!doctype html>\n<html lang="en" data-pal="rust"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'+h.replace('<header class="bar">','</head><body>\n<header class="bar">',1)+'\n</body></html>'
     h=clean(h)
     assert 'palpick' not in h and 'Draft rebuild' not in h, p
     open(os.path.join(D,p),'w').write(h)

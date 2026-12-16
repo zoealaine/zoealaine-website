@@ -79,7 +79,7 @@ for out, frag, title, active in PAGESPEC:
 {inner}"""
     else:
         doc = f"""<!doctype html>
-<html lang="en" data-pal="brass"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en" data-pal="rust"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title>
 {seohead(out, title)}{"<meta name=\"robots\" content=\"noindex\">" if out in ("404.html","email-signup.html","lab.html") else ""}
 {FONTS}
