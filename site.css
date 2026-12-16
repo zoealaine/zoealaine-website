@@ -1223,12 +1223,8 @@ html{scroll-behavior:smooth}#ways,#methodology{scroll-margin-top:110px}
 .tools3 .tname{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--hi);margin-bottom:12px}
 .tools3 p{font-family:var(--serif);font-size:clamp(22px,1.9vw,28px);line-height:1.15;color:var(--ink);margin:0}
 @media(max-width:760px){.tools3 .t3grid{grid-template-columns:1fr}.tools3 .t3grid>div+div{border-left:0;border-top:1px solid rgba(29,29,28,.22)}.tools3 .t3grid>div{padding-inline:0}}
-/* archetype wall, desktop (Zoë 2026-12-15): big titles, small photo beside each row instead of the floating image */
-@media (min-width:701px){
-  .awall{cursor:default;gap:clamp(8px,1vw,16px);font-size:clamp(40px,7.4vw,108px)}
-  .awall .afollow{display:none!important}
-  .awall .arow{display:grid;grid-template-columns:auto minmax(0,1fr) clamp(72px,7.5vw,118px);align-items:center;column-gap:.28em}
-  .awall .athumb{display:block;grid-column:3;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1);opacity:.35;transform:scale(.92);transition:filter .4s,opacity .4s,transform .4s}
-  .awall .arow.on .athumb{filter:none;opacity:1;transform:none}
-  .awall .anote{position:static;margin-top:18px}
-}
+/* archetype wall: names only, no photos on any screen (Zoë 2026-12-15) */
+.awall .afollow,.awall .athumb,.awall .apop{display:none!important}
+.awall{cursor:default}
+@media (min-width:701px){.awall{font-size:clamp(46px,9vw,130px)}}
+@media (max-width:700px){.awall .arow{display:flex;flex-direction:column;gap:0}.awall .arow>span:first-child{align-self:auto}.awall .arow>span:nth-child(2){align-self:auto}}
